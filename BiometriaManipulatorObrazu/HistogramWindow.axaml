@@ -1,0 +1,32 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BiometriaManipulatorObrazu.HistogramWindow"
+        Width="870"
+        Height="870"
+        Title="Histogram"
+        WindowStartupLocation="CenterOwner">
+
+    <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+        <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" ColumnDefinitions="Auto,Auto" Margin="12" RowSpacing="10">
+            <TextBlock Grid.Row="0" Grid.Column="1" Text="Red histogram preview" FontWeight="Bold" />
+            <Border Grid.Row="1" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8">
+                    <Image x:Name="HistogramRImage" Stretch="Uniform" Height="300" Width="400"/>
+            </Border>
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Green histogram preview" FontWeight="Bold" />
+            <Border Grid.Row="3" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8">
+                    <Image x:Name="HistogramGImage" Stretch="Uniform" Height="300" Width="400"/>
+            </Border>
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="Blue histogram preview" FontWeight="Bold" />
+            <Border Grid.Row="3" Grid.Column="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8">
+                    <Image x:Name="HistogramBImage" Stretch="Uniform" Height="300" Width="400"/>
+
+            </Border>
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Greyscale histogram preview" FontWeight="Bold" />
+            <Border Grid.Row="1" Grid.Column="0" BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8">
+                <Image x:Name="HistogramGreyImage" Stretch="Uniform" Height="300" Width="400"/>
+
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Window>

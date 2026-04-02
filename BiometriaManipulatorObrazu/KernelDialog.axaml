@@ -1,0 +1,22 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BiometriaManipulatorObrazu.KernelDialog"
+        Width="520"
+        Height="380"
+        WindowStartupLocation="CenterOwner"
+        Title="Custom kernel">
+
+  <Grid RowDefinitions="Auto,*,Auto" Margin="12" RowSpacing="10">
+    <TextBlock TextWrapping="Wrap"
+               Text="Enter an odd-sized square kernel. Separate values with spaces, commas or tabs. Each row on a new line. Example: 0  -1  0 / -1  5  -1 / 0  -1  0" />
+    <TextBox x:Name="KernelBox"
+             Grid.Row="1"
+             AcceptsReturn="True"
+             TextWrapping="NoWrap"
+             FontFamily="Consolas"/>
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="OK" Click="OnOkClicked" IsDefault="True" />
+      <Button Content="Cancel" Click="OnCancelClicked" IsCancel="True" />
+    </StackPanel>
+  </Grid>
+</Window>

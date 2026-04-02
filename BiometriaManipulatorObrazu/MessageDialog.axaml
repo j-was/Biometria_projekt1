@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BiometriaManipulatorObrazu.MessageDialog"
+        Width="420"
+        Height="200"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Message">
+
+  <Grid RowDefinitions="*,Auto" Margin="12" RowSpacing="10">
+    <ScrollViewer>
+      <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+    </ScrollViewer>
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button Content="OK" Click="OnOkClicked" IsDefault="True" />
+    </StackPanel>
+  </Grid>
+</Window>

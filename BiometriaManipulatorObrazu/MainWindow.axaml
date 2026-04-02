@@ -1,0 +1,104 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BiometriaManipulatorObrazu.MainWindow"
+        Width="1200"
+        Height="780"
+        Title="Biometria - manipulator obrazu">
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <MenuItem Header="_Open..." Click="OnOpenClicked" />
+                <MenuItem Header="_Save Preview As..." Click="OnSavePreviewClicked" />
+                <Separator />
+                <MenuItem Header="_Exit" Click="OnExitClicked" />
+            </MenuItem>
+
+            <MenuItem Header="_Filters">
+                <MenuItem Header="_Grayscale">
+                    <MenuItem Header="_Standard (Modern TV)" Click="OnStandardGreyscaleClicked" />
+                    <MenuItem Header="_YUV" Click="OnYUVGreyscaleClicked" />
+                    <MenuItem Header="_Mean" Click="OnMeanGreyscaleClicked" />
+                    <MenuItem Header="_Midrange" Click="OnMidRangeGreyscaleClicked" />
+                    <MenuItem Header="_Eye sensitive" Click="OnEyeSensGreyscaleClicked" />
+                </MenuItem>
+                <MenuItem Header="_Brightness..." Click="OnBrightnessClicked" />
+                <MenuItem Header="_Contrast..." Click="OnContrastClicked" />
+                <MenuItem Header="_Negative" Click="OnNegativeClicked" />
+                <!-- <MenuItem Header="_Binarize"> -->
+                <!--     <MenuItem Header="_Threshold..." Click="OnBinarizeThresholdClicked" /> -->
+                <!--     <MenuItem Header="_Bernsen" Click="OnBinarizeBernsenClicked" /> -->
+                <!--     <MenuItem Header="_Niblack" Click="OnBinarizeNiblackClicked" /> -->
+                <!-- </MenuItem> -->
+                <MenuItem Header="_Binarize..." Click="OnBinarizeThresholdClicked" /> 
+                <Separator />
+                <MenuItem Header="_Mean 3x3" Click="OnMeanClicked" />
+                <MenuItem Header="_Gaussian 3x3" Click="OnGaussianClicked" />
+                <MenuItem Header="_Sharpen 3x3" Click="OnSharpenClicked" />
+                <MenuItem Header="_Custom kernel..." Click="OnCustomKernelClicked" />
+            </MenuItem>
+
+            <MenuItem Header="_Tools">
+                <MenuItem Header="_Roberts edges...">
+                    <MenuItem Header="_Standard" Click="OnRobertsClicked" />
+                    <MenuItem Header="_Alternative" Click="OnAltRobertsClicked" />
+                </MenuItem>
+                <MenuItem Header="_Sobel edges">
+                    <MenuItem Header="_Standard gradient" Click="OnSobelClicked" />
+                    <MenuItem Header="_0°" Click="On0SobelClicked" />
+                    <MenuItem Header="_45°" Click="On45SobelClicked" />
+                    <MenuItem Header="_90°" Click="On90SobelClicked" />
+                    <MenuItem Header="_135°" Click="On135SobelClicked" />
+                    <MenuItem Header="_180°" Click="On180SobelClicked" />
+                    <MenuItem Header="_225°" Click="On225SobelClicked" />
+                    <MenuItem Header="_270°" Click="On270SobelClicked" />
+                    <MenuItem Header="_315°" Click="On315SobelClicked" />
+                </MenuItem>
+                <MenuItem Header="_Prewitt edges" Click="OnPrewittClicked" />
+                <MenuItem Header="_Laplace edges" Click="OnLaplaceClicked" />
+                <Separator />
+                <MenuItem Header="_Histogram" Click="OnHistogramClicked" />
+                <MenuItem Header="_Projections" Click="OnProjectionsClicked" />
+            </MenuItem>
+        </Menu>
+
+        <Grid RowDefinitions="Auto,*" Margin="8">
+            <StackPanel Orientation="Horizontal" Spacing="12" Margin="0,0,0,8">
+                <Button Content="Overwrite" Click="OnOverwriteClicked" />
+                <TextBlock VerticalAlignment="Center" Text="Make preview the original for next operations." />
+            </StackPanel>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,12,*">
+                <Border Grid.Column="0" BorderThickness="1" BorderBrush="Gray" CornerRadius="4" Padding="6"
+                        ClipToBounds="True">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" FontWeight="Bold" Text="Original" Margin="0,0,0,6" />
+                        <ZoomBorder x:Name="OriginalZoomBorder"
+                                    Background="Transparent"
+                                    Stretch="Uniform"
+                                    ZoomSpeed="1.2"
+                                    DoubleTapped="OriginalImageDoubleTapped"
+                                    PanButton="Left">
+                            <Image x:Name="OriginalImageControl" Stretch="Uniform" />
+                        </ZoomBorder>
+                    </DockPanel>
+                </Border>
+
+                <Border Grid.Column="2" BorderThickness="1" BorderBrush="Gray" CornerRadius="4" Padding="6"
+                        ClipToBounds="True">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Top" FontWeight="Bold" Text="Preview" Margin="0,0,0,6" />
+                        <ZoomBorder x:Name="PreviewZoomBorder"
+                                    Background="Transparent"
+                                    Stretch="Uniform"
+                                    ZoomSpeed="1.2"
+                                    DoubleTapped="PreviewImageDoubleTapped"
+                                    PanButton="Left">
+                            <Image x:Name="PreviewImageControl" Stretch="Uniform" />
+                        </ZoomBorder>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </DockPanel>
+</Window>

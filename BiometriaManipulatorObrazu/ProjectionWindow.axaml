@@ -1,0 +1,23 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BiometriaManipulatorObrazu.ProjectionWindow"
+        Width="1000"
+        Height="700"
+        Title="Projections"
+        WindowStartupLocation="CenterOwner">
+
+  <Grid RowDefinitions="Auto,*,Auto,*" Margin="12" RowSpacing="10">
+    <TextBlock Text="Horizontal projection preview" FontWeight="Bold" />
+    <Border Grid.Row="1" BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Image x:Name="HorizontalImage" Stretch="None" />
+      </ScrollViewer>
+    </Border>
+    <TextBlock Grid.Row="2" Text="Vertical projection preview" FontWeight="Bold" />
+    <Border Grid.Row="3" BorderBrush="Gray" BorderThickness="1" CornerRadius="4" Padding="8">
+      <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+        <Image x:Name="VerticalImage" Stretch="None" />
+      </ScrollViewer>
+    </Border>
+  </Grid>
+</Window>

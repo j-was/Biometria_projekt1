@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BiometriaManipulatorObrazu.InputDialog"
+        Width="420"
+        Height="220"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Title="Input">
+
+  <Grid RowDefinitions="Auto,Auto,Auto" Margin="12" RowSpacing="10">
+    <TextBlock x:Name="PromptText" TextWrapping="Wrap" />
+    <TextBox x:Name="ValueBox" Grid.Row="1" MinHeight="32" />
+    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+      <Button Content="OK" Click="OnOkClicked" IsDefault="True" />
+      <Button Content="Cancel" Click="OnCancelClicked" IsCancel="True" />
+    </StackPanel>
+  </Grid>
+</Window>
